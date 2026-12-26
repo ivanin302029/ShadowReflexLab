@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b14"><title>Sessions · Shadow Reflex Lab</title>
+<style>
+:root{color-scheme:dark;font-family:Inter,Segoe UI,Arial,sans-serif}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:38px 18px;color:#eef3ff;background:radial-gradient(ellipse at 50% 0%,#172447 0%,#0b1020 48%,#070910 100%)}
+main{width:min(900px,100%);margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+a{color:#75dfff;text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:clamp(32px,6vw,48px);letter-spacing:-.04em;margin:28px 0 8px}
+p{color:#aab8d3;line-height:1.65}.panel{margin-top:28px;padding:24px;border:1px solid #26365b;border-radius:18px;background:#0a101fdd}
+.session{display:flex;justify-content:space-between;gap:18px;align-items:center;padding:17px 0;border-bottom:1px solid #202c45}.session:last-child{border:0}
+.name{font-weight:700}.meta{font-size:13px;color:#8291ae;margin-top:6px}.score{font-weight:700;color:#8cf0c8;white-space:nowrap}
+.empty{padding:22px 0;color:#8291ae}footer{margin-top:35px;color:#63718d;font-size:12px}
+</style></head>
+<body><main>
+<div class="top"><a href="../">← SHADOW REFLEX LAB</a><span style="color:#69d8ff;font-size:12px;letter-spacing:.16em">PUBLIC SESSION ARCHIVE</span></div>
+<h1>Session archive</h1><p>Rapports de tests publiés par Shadow Reflex Lab. Chaque rapport est accessible par son propre lien.</p>
+<section class="panel"><div id="sessions" class="empty">Chargement des sessions…</div></section>
+<footer>Les résultats indiquent leur méthode de saisie. Les valeurs saisies manuellement ne constituent pas une validation indépendante.</footer>
+</main>
+<script>
+(async()=>{const root=document.getElementById('sessions');try{const r=await fetch('./manifest.json',{cache:'no-store'});if(!r.ok)throw new Error('manifest unavailable');const data=await r.json();const items=Array.isArray(data.sessions)?data.sessions:[];if(!items.length){root.textContent='Aucune session publiée pour le moment.';return;}root.innerHTML='';for(const s of items){const row=document.createElement('div');row.className='session';const left=document.createElement('div');const name=document.createElement('div');name.className='name';name.textContent=s.title||s.id||'Session';const meta=document.createElement('div');meta.className='meta';meta.textContent=[s.date,s.method||''].filter(Boolean).join(' · ');left.append(name,meta);const right=document.createElement('div');right.className='score';right.textContent=s.best_ms==null?'Voir le rapport':s.best_ms+' ms';const link=document.createElement('a');link.href='./'+encodeURIComponent(s.id)+'/';link.append(left,right);link.style.display='contents';row.append(link);root.append(row);}}catch(e){root.textContent='Impossible de charger les sessions. Réessaie dans quelques instants.';}})();
+</script></body></html>
