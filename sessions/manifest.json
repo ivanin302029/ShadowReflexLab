@@ -2,6 +2,13 @@
   "schema_version": 1,
   "sessions": [
     {
+      "id": "cb032ac344254099",
+      "title": "Human Benchmark - Reaction Time",
+      "date": "2026-12-26T01:23:33.946192+00:00",
+      "method": "Automatic Human Benchmark OCR",
+      "best_ms": 373.0
+    },
+    {
       "id": "4ca8e2ba1b084dbd",
       "title": "Human Benchmark - Reaction Time",
       "date": "2026-12-26T01:09:08.417048+00:00",
