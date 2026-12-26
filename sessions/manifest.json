@@ -1,4 +1,12 @@
 {
   "schema_version": 1,
-  "sessions": []
+  "sessions": [
+    {
+      "id": "23330d5891c34e44",
+      "title": "Human Benchmark - Reaction Time",
+      "date": "2026-12-26T00:25:11.932364+00:00",
+      "method": "Participant-entered scores",
+      "best_ms": null
+    }
+  ]
 }
